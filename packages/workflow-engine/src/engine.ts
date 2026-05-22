@@ -11,34 +11,45 @@ export class WorkflowEngine {
   }
 
   async run(
-    workflowName: string,
-    message: string,
-    ctx: Context
-  ): Promise<any> {
-    const workflow = this.getWorkflow(workflowName);
+  workflowName: string,
+  message: string,
+  ctx: any
+): Promise<any> {
+  const workflow = this.getWorkflow(workflowName);
 
-    if (!workflow) {
+  if (!workflow) {
+    return {
+      type: "error",
+      message: "Workflow not found",
+    };
+  }
+
+  let finalOutput: any = {};
+
+  for (const step of workflow.steps) {
+    const result = await this.runner(step.skill, { message }, ctx);
+
+    if (result.needUserInput) {
       return {
-        type: "error",
-        message: "Workflow not found",
+        type: "ask",
+        message: result.needUserInput.question,
       };
     }
 
-    for (const step of workflow.steps) {
-      const result = await this.runner(step.skill, { message }, ctx);
-
-      if (result.needUserInput) {
-        return {
-          type: "ask",
-          message: result.needUserInput.question,
-        };
-      }
+    // ✅ QUAN TRỌNG: merge output
+    if (result.output) {
+      finalOutput = {
+        ...finalOutput,
+        ...result.output,
+      };
     }
-
-    return {
-      type: "inform",
-      message: "Workflow completed",
-    };
   }
+
+  return {
+    type: "inform",
+    message: "OK",
+    output: finalOutput, // ✅ return ra ngoài
+  };
+}
 }
 ``

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "villa-1",
+    "name": "Villa Đà Lạt View Đẹp",
+    "location": "Đà Lạt",
+    "price": 1500000,
+    "capacity": 4,
+    "type": "villa",
+    "rating": 4.8,
+    "distanceToCenter": 5,
+    "amenities": ["pool", "view"]
+  },
+  {
+    "id": "villa-2",
+    "name": "Villa Đà Lạt Giá Rẻ",
+    "location": "Đà Lạt",
+    "price": 900000,
+    "capacity": 4,
+    "type": "villa",
+    "rating": 4.2,
+    "distanceToCenter": 8,
+    "amenities": []
+  },
+  {
+    "id": "hotel-1",
+    "name": "Hotel Đà Lạt Center",
+    "location": "Đà Lạt",
+    "price": 700000,
+    "capacity": 2,
+    "type": "hotel",
+    "rating": 4.5,
+    "distanceToCenter": 1,
+    "amenities": ["restaurant"]
+  }
+]
