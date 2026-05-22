@@ -1,0 +1,14 @@
+{
+  "name": "@workflow/engine",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@9",
+  "scripts": {
+    "dev": "pnpm -r dev",
+    "build": "pnpm -r build"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "typescript": "^6.0.3"
+  }
+}

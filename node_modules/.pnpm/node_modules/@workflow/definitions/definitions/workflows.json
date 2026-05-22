@@ -1,0 +1,75 @@
+[
+  {
+    "name": "discovery",
+    "version": "1.0.0",
+    "description": "Thu thập nhu cầu và thông tin còn thiếu",
+    "triggerIntents": [
+      "discovery",
+      "unknown"
+    ],
+    "steps": [
+      {
+        "id": "need",
+        "skill": "identify_guest_needs",
+        "inputMap": "message_only"
+      },
+      {
+        "id": "extract",
+        "skill": "extract_booking_entities",
+        "inputMap": "message_only"
+      }
+    ],
+    "decisionRules": [
+      {
+        "id": "ask_missing",
+        "when": "missing_information",
+        "then": {
+          "type": "goto_step",
+          "stepId": "extract"
+        }
+      }
+    ],
+    "nextWorkflows": [
+      "search_aggregate"
+    ]
+  },
+  {
+    "name": "search_aggregate",
+    "version": "1.0.0",
+    "description": "Tìm và tổng hợp chỗ ở từ DB batch",
+    "triggerIntents": [
+      "search",
+      "refine"
+    ],
+    "steps": [
+      {
+        "id": "search",
+        "skill": "search_accommodation",
+        "inputMap": "search_query"
+      },
+      {
+        "id": "agg",
+        "skill": "aggregate_accommodation_results",
+        "inputMap": "search_query"
+      },
+      {
+        "id": "filter",
+        "skill": "filter_results",
+        "inputMap": "slots_only"
+      }
+    ],
+    "decisionRules": [
+      {
+        "id": "no_results",
+        "when": "no_results",
+        "then": {
+          "type": "goto_step",
+          "stepId": "search"
+        }
+      }
+    ],
+    "nextWorkflows": [
+      "compare_decision"
+    ]
+  }
+]
